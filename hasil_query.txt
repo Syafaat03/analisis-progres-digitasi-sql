@@ -1,0 +1,166 @@
+
+=== Query 01: Ringkasan eksekutif ===
+target_total | total_terdigitasi | terploting | terdigitasi_belum | sisa_terhadap_target | progres_persen
+-------------+-------------------+------------+-------------------+----------------------+---------------
+3675         | 2826              | 2264       | 562               | 1411                 | 61.6          
+(1 baris)
+
+=== Query 02: Status setiap desa (logika CASE, pengecualian dicek duluan) ===
+nama_kecamatan    | nama_desa        | target | terploting | terdigitasi_belum | total_terdigitasi | status           
+------------------+------------------+--------+------------+-------------------+-------------------+------------------
+Kecamatan Barat   | Desa Karangsari  | 135    | 78         | 26                | 104               | Sedang dikerjakan
+Kecamatan Barat   | Desa Kedungrejo  | 170    | 162        | 12                | 174               | Cek data         
+Kecamatan Barat   | Desa Mekarjaya   | 0      | 10         | 4                 | 14                | Cek data         
+Kecamatan Barat   | Desa Sidomulyo   | 205    | 150        | 19                | 169               | Sedang dikerjakan
+Kecamatan Barat   | Desa Sukamukti   | 190    | 80         | 33                | 113               | Sedang dikerjakan
+Kecamatan Barat   | Desa Tanjungrejo | 115    | 24         | 46                | 70                | Sedang dikerjakan
+Kecamatan Selatan | Desa Banyuasih   | 175    | 154        | 6                 | 160               | Sedang dikerjakan
+Kecamatan Selatan | Desa Cikawung    | 150    | 106        | 18                | 124               | Sedang dikerjakan
+Kecamatan Selatan | Desa Leuwihalang | 110    | 0          | 0                 | 0                 | Belum mulai      
+Kecamatan Selatan | Desa Margasari   | 220    | 121        | 35                | 156               | Sedang dikerjakan
+Kecamatan Selatan | Desa Pasirjaya   | 130    | 51         | 40                | 91                | Sedang dikerjakan
+Kecamatan Selatan | Desa Sukawangi   | 165    | 30         | 61                | 91                | Sedang dikerjakan
+Kecamatan Timur   | Desa Cibodas     | 145    | 122        | 6                 | 128               | Sedang dikerjakan
+Kecamatan Timur   | Desa Cijulang    | 95     | 9          | 56                | 65                | Sedang dikerjakan
+Kecamatan Timur   | Desa Gunungbatu  | 200    | 200        | 0                 | 200               | Selesai          
+Kecamatan Timur   | Desa Mekarwangi  | 125    | 41         | 34                | 75                | Sedang dikerjakan
+Kecamatan Timur   | Desa Rawajati    | 185    | 124        | 37                | 161               | Sedang dikerjakan
+Kecamatan Timur   | Desa Sukapura    | 155    | 79         | 23                | 102               | Sedang dikerjakan
+Kecamatan Utara   | Desa Karangrejo  | 160    | 125        | 16                | 141               | Sedang dikerjakan
+Kecamatan Utara   | Desa Mekarsari   | 210    | 193        | 6                 | 199               | Sedang dikerjakan
+Kecamatan Utara   | Desa Sukamaju    | 180    | 180        | 0                 | 180               | Selesai          
+Kecamatan Utara   | Desa Sumberjaya  | 195    | 125        | 21                | 146               | Sedang dikerjakan
+Kecamatan Utara   | Desa Tanjungsari | 140    | 66         | 41                | 107               | Sedang dikerjakan
+Kecamatan Utara   | Desa Wonorejo    | 120    | 34         | 22                | 56                | Sedang dikerjakan
+(24 baris)
+
+=== Query 03: Rekap progres per kecamatan ===
+nama_kecamatan    | jumlah_desa | target | terploting | terdigitasi_belum | total_terdigitasi | sisa | progres_persen
+------------------+-------------+--------+------------+-------------------+-------------------+------+---------------
+Kecamatan Utara   | 6           | 1005   | 723        | 106               | 829               | 282  | 71.9          
+Kecamatan Timur   | 6           | 905    | 575        | 156               | 731               | 330  | 63.5          
+Kecamatan Barat   | 6           | 815    | 504        | 140               | 644               | 311  | 61.8          
+Kecamatan Selatan | 6           | 950    | 462        | 160               | 622               | 488  | 48.6          
+(4 baris)
+
+=== Query 04: Bottleneck ploting (sudah terdigitasi, belum terploting) ===
+nama_kecamatan    | nama_desa        | total_terdigitasi | belum_terploting | persen_belum_terploting
+------------------+------------------+-------------------+------------------+------------------------
+Kecamatan Selatan | Desa Sukawangi   | 91                | 61               | 67.0                   
+Kecamatan Timur   | Desa Cijulang    | 65                | 56               | 86.2                   
+Kecamatan Barat   | Desa Tanjungrejo | 70                | 46               | 65.7                   
+Kecamatan Utara   | Desa Tanjungsari | 107               | 41               | 38.3                   
+Kecamatan Selatan | Desa Pasirjaya   | 91                | 40               | 44.0                   
+Kecamatan Timur   | Desa Rawajati    | 161               | 37               | 23.0                   
+Kecamatan Selatan | Desa Margasari   | 156               | 35               | 22.4                   
+Kecamatan Timur   | Desa Mekarwangi  | 75                | 34               | 45.3                   
+(8 baris)
+
+=== Query 05: Beban dan konversi kerja per petugas ===
+petugas    | bidang_ditangani | terploting | belum_terploting | persen_terploting | hari_aktif_digitasi | desa_ditangani
+-----------+------------------+------------+------------------+-------------------+---------------------+---------------
+Petugas 04 | 600              | 524        | 76               | 87.3              | 50                  | 9             
+Petugas 03 | 590              | 449        | 141              | 76.1              | 50                  | 10            
+Petugas 01 | 559              | 447        | 112              | 80.0              | 50                  | 10            
+Petugas 05 | 556              | 418        | 138              | 75.2              | 50                  | 9             
+Petugas 02 | 521              | 426        | 95               | 81.8              | 50                  | 8             
+(5 baris)
+
+=== Query 06: Tren digitasi vs ploting 14 hari terakhir ===
+tanggal    | terdigitasi_hari_ini | terploting_hari_ini | selisih | kumulatif_digitasi_14_hari | kumulatif_ploting_14_hari
+-----------+----------------------+---------------------+---------+----------------------------+--------------------------
+2026-12-02 | 67                   | 49                  | 18      | 67                         | 49                       
+2026-12-03 | 54                   | 55                  | -1      | 121                        | 104                      
+2026-12-04 | 67                   | 60                  | 7       | 188                        | 164                      
+2026-12-05 | 60                   | 51                  | 9       | 248                        | 215                      
+2026-12-06 | 59                   | 45                  | 14      | 307                        | 260                      
+2026-12-07 | 49                   | 45                  | 4       | 356                        | 305                      
+2026-12-08 | 45                   | 49                  | -4      | 401                        | 354                      
+2026-12-09 | 39                   | 46                  | -7      | 440                        | 400                      
+2026-12-10 | 35                   | 58                  | -23     | 475                        | 458                      
+2026-12-11 | 30                   | 49                  | -19     | 505                        | 507                      
+2026-12-12 | 32                   | 47                  | -15     | 537                        | 554                      
+2026-12-13 | 15                   | 51                  | -36     | 552                        | 605                      
+2026-12-14 | 27                   | 47                  | -20     | 579                        | 652                      
+2026-12-15 | 16                   | 42                  | -26     | 595                        | 694                      
+(14 baris)
+
+=== Query 07: Desa paling tertinggal (progres rendah, sisa besar) ===
+nama_kecamatan    | nama_desa        | target | terploting | sisa | progres_persen
+------------------+------------------+--------+------------+------+---------------
+Kecamatan Selatan | Desa Sukawangi   | 165    | 30         | 135  | 18.2          
+Kecamatan Barat   | Desa Sukamukti   | 190    | 80         | 110  | 42.1          
+Kecamatan Selatan | Desa Leuwihalang | 110    | 0          | 110  | 0.0           
+Kecamatan Barat   | Desa Tanjungrejo | 115    | 24         | 91   | 20.9          
+Kecamatan Timur   | Desa Cijulang    | 95     | 9          | 86   | 9.5           
+Kecamatan Utara   | Desa Wonorejo    | 120    | 34         | 86   | 28.3          
+Kecamatan Timur   | Desa Mekarwangi  | 125    | 41         | 84   | 32.8          
+Kecamatan Selatan | Desa Pasirjaya   | 130    | 51         | 79   | 39.2          
+Kecamatan Utara   | Desa Tanjungsari | 140    | 66         | 74   | 47.1          
+(9 baris)
+
+=== Query 08: Tiga desa dengan progres tertinggi per kecamatan (window function) ===
+nama_kecamatan    | peringkat | nama_desa       | target | terploting | progres_persen
+------------------+-----------+-----------------+--------+------------+---------------
+Kecamatan Barat   | 1         | Desa Kedungrejo | 170    | 162        | 95.3          
+Kecamatan Barat   | 2         | Desa Sidomulyo  | 205    | 150        | 73.2          
+Kecamatan Barat   | 3         | Desa Karangsari | 135    | 78         | 57.8          
+Kecamatan Selatan | 1         | Desa Banyuasih  | 175    | 154        | 88.0          
+Kecamatan Selatan | 2         | Desa Cikawung   | 150    | 106        | 70.7          
+Kecamatan Selatan | 3         | Desa Margasari  | 220    | 121        | 55.0          
+Kecamatan Timur   | 1         | Desa Gunungbatu | 200    | 200        | 100.0         
+Kecamatan Timur   | 2         | Desa Cibodas    | 145    | 122        | 84.1          
+Kecamatan Timur   | 3         | Desa Rawajati   | 185    | 124        | 67.0          
+Kecamatan Utara   | 1         | Desa Sukamaju   | 180    | 180        | 100.0         
+Kecamatan Utara   | 2         | Desa Mekarsari  | 210    | 193        | 91.9          
+Kecamatan Utara   | 3         | Desa Karangrejo | 160    | 125        | 78.1          
+(12 baris)
+
+=== Query 09: Pemeriksaan kualitas data ===
+masalah                                          | jumlah | contoh         
+-------------------------------------------------+--------+----------------
+Target 0 tetapi ada bidang terisi                | 1      | Desa Mekarjaya 
+Total terdigitasi melebihi target                | 1      | Desa Kedungrejo
+Status terploting tanpa tanggal ploting          | 3      | 1, 2, 3        
+Tanggal ploting sebelum tanggal digitasi         | 2      | 2821, 2822     
+Status terdigitasi tetapi tanggal ploting terisi | 2      | 374, 375       
+(5 baris)
+
+=== Query 10: Estimasi hari selesai per kecamatan (laju ploting 14 hari) ===
+nama_kecamatan    | sisa | ploting_per_hari_14_hari | estimasi_hari_selesai
+------------------+------+--------------------------+----------------------
+Kecamatan Selatan | 488  | 10.64                    | 45.9                 
+Kecamatan Timur   | 330  | 11.57                    | 28.5                 
+Kecamatan Barat   | 311  | 11.57                    | 26.9                 
+Kecamatan Utara   | 282  | 15.79                    | 17.9                 
+(4 baris)
+
+=== Query 11: Desa dengan jeda digitasi ke ploting rata-rata terlama ===
+nama_kecamatan    | nama_desa        | bidang_terploting | rata_rata_jeda_hari | jeda_terlama_hari
+------------------+------------------+-------------------+---------------------+------------------
+Kecamatan Barat   | Desa Mekarjaya   | 8                 | 6.0                 | 10.0             
+Kecamatan Utara   | Desa Tanjungsari | 66                | 5.29                | 10.0             
+Kecamatan Barat   | Desa Sukamukti   | 80                | 5.21                | 10.0             
+Kecamatan Barat   | Desa Sidomulyo   | 150               | 5.2                 | 10.0             
+Kecamatan Utara   | Desa Karangrejo  | 125               | 5.12                | 10.0             
+Kecamatan Barat   | Desa Kedungrejo  | 162               | 5.09                | 10.0             
+Kecamatan Selatan | Desa Cikawung    | 106               | 5.05                | 10.0             
+Kecamatan Utara   | Desa Wonorejo    | 34                | 5.03                | 10.0             
+Kecamatan Selatan | Desa Pasirjaya   | 51                | 5.02                | 10.0             
+Kecamatan Barat   | Desa Tanjungrejo | 24                | 5.0                 | 9.0              
+(10 baris)
+
+=== Query 12: Petugas utama dengan desa tertinggal terbanyak ===
+petugas_utama | jumlah_desa_tertinggal | total_sisa_bidang | daftar_desa                                      
+--------------+------------------------+-------------------+--------------------------------------------------
+Petugas 02    | 3                      | 304               | Desa Leuwihalang, Desa Mekarwangi, Desa Sukamukti
+Petugas 01    | 2                      | 221               | Desa Sukawangi, Desa Wonorejo                    
+Petugas 03    | 2                      | 177               | Desa Cijulang, Desa Tanjungrejo                  
+Petugas 05    | 2                      | 153               | Desa Pasirjaya, Desa Tanjungsari                 
+(4 baris)
+
+=== Query 13: Persen bidang terploting dalam 3 hari sejak terdigitasi ===
+total_bidang_valid | ploting_maks_3_hari | persen_maks_3_hari
+-------------------+---------------------+-------------------
+2259               | 839                 | 37.1              
+(1 baris)

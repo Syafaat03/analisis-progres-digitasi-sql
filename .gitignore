@@ -1,0 +1,12 @@
+# Database hasil generate setup_proyek_sql.py
+proyek.db
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editor / sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
